@@ -32,6 +32,16 @@ static void printChar(double d)
 	std::cout << std::endl;
 }
 
+static void	printInt(double d)
+{
+	std::cout << "int: ";
+	if (!(d >= INT_MIN && d <= INT_MAX))
+		std::cout << "impossible";
+	else
+		std::cout << static_cast<int>(d);
+	std::cout << std::endl;
+}
+
 static void	fromChar(char c)
 {
 	std::cout << "char: '" << c << "'" << std::endl;
@@ -48,6 +58,14 @@ static void	fromInt(int i)
 	std::cout << "double: " << static_cast<double>(i) << std::endl;
 }
 
+static void	fromDouble(double d)
+{
+	printChar(d);
+	printInt(d);
+	std::cout << "float: " << static_cast<float>(d) << "f" << std::endl;
+	std::cout << "double: " << d << std::endl;
+}
+
 /* MEMBER FUNCTION */
 void	ScalarConverter::convert(const std::string &literal)
 {
@@ -59,7 +77,16 @@ void	ScalarConverter::convert(const std::string &literal)
 			fromChar(literal[0]);
 			break;
 		case INT:
-			fromInt(static_cast<int>(std::strtod(literal.c_str(), NULL)));
+		{
+			double d = std::strtod(literal.c_str(), NULL);
+			if (d >= INT_MIN && d <= INT_MAX)
+				fromInt(static_cast<int>(d));
+			else
+				fromDouble(d);
+			break;
+		}
+		case DOUBLE:
+			fromDouble(std::strtod(literal.c_str(), NULL));
 			break;
 		default:
 			std::cout << "Not implemented yet" << std::endl;
