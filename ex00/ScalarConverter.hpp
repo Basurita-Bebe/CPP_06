@@ -2,8 +2,8 @@
 #define SCALARCONVERTER_HPP
 
 #include <string>
-#include <ostream>
 #include <iostream>
+#include <ostream>
 
 class ScalarConverter {
 	private:

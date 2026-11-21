@@ -1,10 +1,11 @@
 #include "ScalarConverter.hpp"
 #include "Detect.hpp"
 
-#include <iostream>
+#include <ostream>
 #include <iomanip>
 #include <cstdlib>
 #include <climits>
+#include <cctype>
 
 /* OCF */
 ScalarConverter::ScalarConverter() {}
@@ -66,6 +67,14 @@ static void	fromDouble(double d)
 	std::cout << "double: " << d << std::endl;
 }
 
+static void	fromFloat(float f)
+{
+	printChar(f);
+	printInt(f);
+	std::cout << "float: " << f << "f" << std::endl;
+	std::cout << "double: " << static_cast<double>(f) << std::endl;
+}
+
 /* MEMBER FUNCTION */
 void	ScalarConverter::convert(const std::string &literal)
 {
@@ -86,10 +95,15 @@ void	ScalarConverter::convert(const std::string &literal)
 			break;
 		}
 		case DOUBLE:
+		case PSEUDO_DOUBLE:
 			fromDouble(std::strtod(literal.c_str(), NULL));
 			break;
-		default:
-			std::cout << "Not implemented yet" << std::endl;
+		case FLOAT:
+		case PSEUDO_FLOAT:
+			fromFloat(static_cast<float>(std::strtod(literal.c_str(), NULL)));
+			break;
+		case INVALID:
+			std::cout << "Error: invalid literal" << std::endl;
 			break;
 	}
 }
