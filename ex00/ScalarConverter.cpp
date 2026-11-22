@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <climits>
 #include <cctype>
+#include <iostream>
 
 /* OCF */
 ScalarConverter::ScalarConverter() {}
@@ -21,6 +22,8 @@ ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other)
 ScalarConverter::~ScalarConverter() {}
 
 /* HELPERS */
+
+// Prints the char line: impossible (outside 0-127 or NaN), Non displayable, or 'c'.
 static void printChar(double d)
 {
 	std::cout << "char: ";
@@ -33,6 +36,7 @@ static void printChar(double d)
 	std::cout << std::endl;
 }
 
+// Prints the int line: impossible (outside INT_MIN-INT_MAX or NaN/inf), or the value.
 static void	printInt(double d)
 {
 	std::cout << "int: ";
@@ -43,6 +47,7 @@ static void	printInt(double d)
 	std::cout << std::endl;
 }
 
+// Input is a char: printable by definition, cast to the other three.
 static void	fromChar(char c)
 {
 	std::cout << "char: '" << c << "'" << std::endl;
@@ -51,6 +56,7 @@ static void	fromChar(char c)
 	std::cout << "double: " << static_cast<double>(c) << std::endl;
 }
 
+// Input is an int (already range-checked): char line needs checking.
 static void	fromInt(int i)
 {
 	printChar(i);
@@ -59,6 +65,7 @@ static void	fromInt(int i)
 	std::cout << "double: " << static_cast<double>(i) << std::endl;
 }
 
+// Input is a double (or an overflowing int, or nan/inf): char and int need checking.
 static void	fromDouble(double d)
 {
 	printChar(d);
@@ -67,6 +74,7 @@ static void	fromDouble(double d)
 	std::cout << "double: " << d << std::endl;
 }
 
+// Input is a float (or nanf/inff): char and int need checking.
 static void	fromFloat(float f)
 {
 	printChar(f);
@@ -78,8 +86,9 @@ static void	fromFloat(float f)
 /* MEMBER FUNCTION */
 void	ScalarConverter::convert(const std::string &literal)
 {
+	// fixed + setprecision(1): always print one decimal (42 -> 42.0)
 	std::cout << std::fixed << std::setprecision(1);
-	
+
 	switch (detectType(literal))
 	{
 		case CHAR:

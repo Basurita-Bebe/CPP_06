@@ -3,6 +3,7 @@
 
 /* HELPERS */
 
+// Single character that isn't a digit ("4" is an int).
 static bool	isChar(const std::string &s)
 {
 	if (s.length() == 1 && !std::isdigit(s[0]))
@@ -10,6 +11,7 @@ static bool	isChar(const std::string &s)
 	return false;
 }
 
+// [sign] followed by at least one digit, digits only.
 static bool	isInt(const std::string &s)
 {
 	size_t	i = 0;
@@ -26,6 +28,7 @@ static bool	isInt(const std::string &s)
 	return true;
 }
 
+// [sign] digits with exactly one '.', at least one digit.
 static bool	isDouble(const std::string &s)
 {
 	size_t	i = 0;
@@ -50,6 +53,7 @@ static bool	isDouble(const std::string &s)
 	return (dots == 1 && digits > 0);
 }
 
+// A valid double followed by a single 'f'.
 static bool	isFloat(const std::string &s)
 {
 	if (s.length() < 2 || s[s.length() - 1] != 'f')
@@ -57,11 +61,13 @@ static bool	isFloat(const std::string &s)
 	return isDouble(s.substr(0, s.length() - 1));
 }
 
+// Exact match: nan, +inf, -inf.
 static bool	isPseudoDouble(const std::string &s)
 {
 	return (s == "nan" || s == "+inf" || s == "-inf");
 }
 
+// Exact match: nanf, +inff, -inff.
 static bool	isPseudoFloat(const std::string &s)
 {
 	return (s == "nanf" || s == "+inff" || s == "-inff");
